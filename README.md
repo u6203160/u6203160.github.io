@@ -2,6 +2,8 @@
 
 个人博客站点源码。基于 Hugo + PaperMod，部署在 GitHub Pages。
 
+**线上地址：<https://u6203160.github.io/>**
+
 ## 技术栈
 
 | 组件 | 版本 | 说明 |
