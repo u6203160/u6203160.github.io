@@ -1,0 +1,56 @@
+name: Deploy Hugo to GitHub Pages
+
+on:
+  push:
+    branches: ["main", "master"]   # 两个默认分支名都监听，避免推了不触发
+  workflow_dispatch:               # 支持在 Actions 页面手动触发
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HUGO_VERSION: 0.170.1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          submodules: true      # 关键：拉取 PaperMod 主题子模块，否则报 theme not found
+          fetch-depth: 0        # 关键：拉完整 git 历史，否则"最后修改时间"取不到
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ env.HUGO_VERSION }}
+          extended: true        # 关键：必须扩展版，否则部分主题功能构建失败
+
+      - name: Build with Hugo
+        run: hugo --minify --gc
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./public
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

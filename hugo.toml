@@ -1,0 +1,122 @@
+# ============================================================
+#  premiere的空间 —— Hugo 站点主配置
+#  主题：PaperMod v8（要求 Hugo >= 0.158.0）
+#  Hugo 会优先读取 hugo.toml（旧版本叫 config.toml，两者等效）
+# ============================================================
+
+baseURL = 'https://u6203160.github.io/'
+defaultContentLanguage = 'zh'
+locale = 'zh-CN'
+title = 'premiere的空间'
+theme = 'PaperMod'
+
+# 从 git log 自动读取每个文件的最后修改时间（配合 ShowLastMod）
+enableGitInfo = true
+enableRobotsTXT = true
+enableEmoji = true
+
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+
+# ===== 分页：每页 10 篇 =====
+[pagination]
+  pagerSize = 10
+
+# ===== 关键：首页必须输出 JSON，否则站内搜索有界面但搜不到任何东西 =====
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+# ===== Markdown 渲染 =====
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true            # 允许在 Markdown 里直接写 HTML
+  [markup.highlight]
+    noClasses = false
+    lineNos = true
+    lineNumbersInTable = true
+    anchorLineNos = true
+    lineAnchors = true
+    style = 'dracula'
+
+# ===================== 导航菜单 =====================
+# PaperMod v8 的导航栏完全由这里生成，不配置就是空的（没有默认按钮）
+[[menu.main]]
+  name = '📝 文章'
+  url = '/posts/'
+  weight = 1
+
+[[menu.main]]
+  name = '🏷️ 分类'
+  url = '/categories/'
+  weight = 2
+
+[[menu.main]]
+  name = '📂 归档'
+  url = '/archives/'
+  weight = 3
+
+[[menu.main]]
+  name = '🔍 搜索'
+  url = '/search/'
+  weight = 4
+
+[[menu.main]]
+  name = '👤 关于'
+  url = '/about/'
+  weight = 5
+
+# ===================== 站点参数 =====================
+[params]
+  env = 'production'            # 开启 opengraph / twitter card / schema 等 SEO 输出
+  description = '你好，我是premiere'
+  author = 'premiere'
+  defaultTheme = 'auto'         # 跟随系统亮暗色
+  DateFormat = ':date_long'
+
+  mainSections = ['posts']      # 首页只列 posts 下的文章
+  ShowReadingTime = true
+  ShowWordCount = false
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowRssButtonInSectionTermList = true
+  ShowAllPagesInArchive = true
+  ShowPageNums = true
+  ShowToc = true                # 文章右侧目录
+  ShowLastMod = true            # 显示"修改"时间（模板已覆写，见 layouts/_partials/post_meta.html）
+
+  # ===== 首页个人名片（含头像）=====
+  [params.profileMode]
+    enabled = true
+    title = 'premiere的空间'
+    subtitle = '你好，我是premiere'
+    imageUrl = 'images/avatar.png'   # 走 assets 管线，Hugo 会自动压缩到 120x120
+    imageTitle = 'premiere'
+    imageWidth = 120
+    imageHeight = 120
+    [[params.profileMode.buttons]]
+      name = '📝 读文章'
+      url = 'posts/'
+    [[params.profileMode.buttons]]
+      name = '👤 关于我'
+      url = 'about/'
+
+  # ===== 文章右侧目录 =====
+  [params.toc]
+    enable = true
+    endLevel = 4
+
+  # ===== 右上角社交图标 =====
+  [[params.socialIcons]]
+    name = 'github'
+    title = '我的 GitHub'
+    url = 'https://github.com/u6203160'
+
+  # ===== 文章底部"修改记录"链接 =====
+  [params.editPost]
+    URL = 'https://github.com/u6203160/u6203160.github.io/commits/main/content'
+    Text = '📝 修改记录'
+    appendFilePath = true
