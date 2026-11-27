@@ -3,6 +3,8 @@ title: "关于"
 description: "关于 premiere 和这个博客"
 hidemeta: true
 ShowToc: false
+hiddenInRss: true
+searchHidden: true
 ---
 
 你好，我是 **premiere**。
