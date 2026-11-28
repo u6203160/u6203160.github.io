@@ -98,6 +98,7 @@ buildExpired = false
     enabled = true
     title = 'premiere的空间'
     subtitle = '你好，我是premiere'
+    content = '📍 位置：中国上海<br>🎮 兴趣：打游戏、钓鱼、买手办'
     imageUrl = 'images/avatar.png'   # 走 assets 管线，Hugo 会自动压缩到 120x120
     imageTitle = 'premiere'
     imageWidth = 120

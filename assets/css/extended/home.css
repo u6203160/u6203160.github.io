@@ -1,0 +1,61 @@
+/* 首页定制：个人名片不再占满整屏，让「最新文章」能露出来 */
+
+.main .profile {
+    min-height: auto;
+    padding-top: 2.5rem;
+    padding-bottom: 1rem;
+}
+
+/* 名字下方的个人信息：位置 / 兴趣 */
+.profile-info {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--secondary);
+    opacity: 0.9;
+}
+
+.profile-info p {
+    margin: 0;
+}
+
+/* 最新文章区块 */
+.home-latest {
+    margin-top: 1.5rem;
+}
+
+.home-latest-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+}
+
+.home-latest-head h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.home-latest-head a {
+    font-size: 0.85rem;
+    color: var(--secondary);
+    white-space: nowrap;
+}
+
+.home-latest-head a:hover {
+    color: var(--primary);
+}
+
+/* 移动端收紧一点间距 */
+@media screen and (max-width: 640px) {
+    .main .profile {
+        padding-top: 1.5rem;
+    }
+
+    .home-latest {
+        margin-top: 1rem;
+    }
+}
