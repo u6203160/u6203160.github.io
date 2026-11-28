@@ -1,7 +1,8 @@
----
+﻿---
 title: "Linux 常用命令速查手册"
 date: 2022-07-16T21:30:00+08:00
 draft: false
+ShowLastMod: false
 description: "按使用场景整理的 Linux 命令速查：进程、磁盘、查找、文本处理、权限、网络、日志、systemd、定时任务，每题都配可复制的命令行。"
 summary: "自己的 Linux 命令备忘，按场景分，随用随查。"
 categories: ["知识库"]

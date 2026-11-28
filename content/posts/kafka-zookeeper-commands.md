@@ -1,7 +1,8 @@
----
+﻿---
 title: "Kafka 与 ZooKeeper 运维命令速查"
 date: 2026-11-26T22:00:00+08:00
 draft: false
+ShowLastMod: false
 description: "Kafka 与 ZooKeeper 日常运维命令：启停、Topic 管理、生产消费验证、消费组与 offset 重置、ZK 四字命令，附常见故障排查。"
 summary: "Kafka 集群日常巡检和排障用的命令，按操作场景整理。"
 categories: ["知识库"]

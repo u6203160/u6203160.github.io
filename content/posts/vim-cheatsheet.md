@@ -1,7 +1,8 @@
----
+﻿---
 title: "Vim 速查表：从逃出编辑模式到高效编辑"
 date: 2023-12-03T22:10:00+08:00
 draft: false
+ShowLastMod: false
 description: "Vim 的完整操作速查：三种模式、移动、编辑、查找替换、可视模式、分屏、宏，以及改完配置和几个救命技巧。"
 summary: "把 Vim 的常用操作集中到一页，卡住的时候直接来查。"
 categories: ["知识库"]

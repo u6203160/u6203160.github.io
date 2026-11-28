@@ -1,7 +1,8 @@
----
+﻿---
 title: "Maven 常用命令与打包发布实践"
 date: 2025-05-11T20:45:00+08:00
 draft: false
+ShowLastMod: false
 description: "Maven 生命周期、常用命令组合、依赖分析、Profile 多环境打包、多模块构建，以及本地打包时最常踩的几个坑。"
 summary: "日常用不到的 Maven 命令都在这，打包出问题时来查。"
 categories: ["知识库"]
